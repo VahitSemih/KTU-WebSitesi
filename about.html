@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kurumsal ve Tarihçe | Karadeniz Teknik Üniversitesi</title>
+  <meta name="description" content="1955 yılında kurulan Karadeniz Teknik Üniversitesi'nin köklü tarihçesi, misyonu, vizyonu ve modern Kanuni Kampüsü imkanları.">
+  
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome 6.5.1 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- CSS Dosyası -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Hakkımızda Sayfasına Özel Zaman Çizelgesi (Timeline) ve Kart Stilleri */
+    .timeline-container {
+      position: relative;
+      max-width: 860px;
+      margin: 3rem auto;
+      padding: 1rem 0;
+    }
+
+    .timeline-container::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      background: linear-gradient(to bottom, var(--ktu-navy), var(--ktu-blue-accent));
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      margin-left: -2px;
+      border-radius: var(--radius-full);
+    }
+
+    .timeline-item {
+      padding: 10px 40px;
+      position: relative;
+      width: 50%;
+      box-sizing: border-box;
+    }
+
+    .timeline-item.left {
+      left: 0;
+      text-align: right;
+    }
+
+    .timeline-item.right {
+      left: 50%;
+      text-align: left;
+    }
+
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      right: -10px;
+      background-color: var(--bg-secondary);
+      border: 4px solid var(--ktu-blue-accent);
+      top: 22px;
+      border-radius: 50%;
+      z-index: 1;
+      transition: var(--transition);
+    }
+
+    .timeline-item.right::after {
+      left: -10px;
+    }
+
+    .timeline-item:hover::after {
+      background-color: var(--ktu-gold);
+      transform: scale(1.2);
+    }
+
+    .timeline-content {
+      padding: 1.5rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .timeline-item:hover .timeline-content {
+      box-shadow: var(--shadow-lg);
+      border-color: var(--ktu-blue-accent);
+      transform: translateY(-3px);
+    }
+
+    .timeline-year {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--ktu-blue-accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .timeline-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+    }
+
+    .timeline-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* Misyon & Vizyon Kartları */
+    .mission-vision-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 3.5rem 0;
+    }
+
+    .mv-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mv-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--ktu-navy), var(--ktu-blue-accent));
+    }
+
+    .mv-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-xl);
+      border-color: var(--ktu-blue-accent);
+    }
+
+    .mv-icon {
+      width: 60px;
+      height: 60px;
+      background: rgba(37, 99, 235, 0.1);
+      color: var(--ktu-blue-accent);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .mv-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    .mv-text {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 768px) {
+      .timeline-container::after {
+        left: 31px;
+      }
+      .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+        text-align: left !important;
+      }
+      .timeline-item.right {
+        left: 0%;
+      }
+      .timeline-item::after {
+        left: 21px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. Oxford Stili Yüzen Header (Floating Overlay Header)
+       ======================================================================== -->
+  <header class="oxford-header">
+    <div class="ox-header-inner">
+      <a href="index.html" class="ox-logo-badge" aria-label="Karadeniz Teknik Üniversitesi Anasayfa">
+        <span class="ox-logo-inner">
+          <img src="images/logo.png" alt="KTÜ Logosu">
+        </span>
+      </a>
+
+      <div class="ox-pills-group">
+        <nav class="ox-pill ox-quick-pill" aria-label="Hızlı Navigasyon">
+          <a href="course.html" class="ox-pill-link">Akademik</a>
+          <a href="blog.html" class="ox-pill-link">Haberler</a>
+          <a href="about.html" class="ox-pill-link active">Araştırma</a>
+        </nav>
+
+        <div class="ox-pill ox-action-pill">
+          <button type="button" class="ox-action-btn open-search-modal" title="Site İçi Arama (Ctrl+K)">
+            <span>Ara</span>
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+          <span class="ox-pill-divider" aria-hidden="true"></span>
+          <button type="button" class="ox-action-btn" id="openHarvardMenuBtn" aria-expanded="false" aria-controls="harvardMenu">
+            <span>Menü</span>
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. Harvard Stili Yukarıdan Aşağıya Tam Ekran Menü (Overlay Drawer)
+       ======================================================================== -->
+  <div class="harvard-menu-overlay" id="harvardMenu" aria-hidden="true">
+    <div class="hm-top-bar">
+      <a href="index.html" class="hm-brand">
+        <img src="images/logo.png" alt="Karadeniz Teknik Üniversitesi">
+      </a>
+
+      <div class="hm-top-controls">
+        <div class="hm-util-group">
+          <button id="themeToggleBtn" class="theme-toggle-btn" title="Karanlık Moda Geç">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+          <div class="lang-switch">
+            <a href="#" class="active">TR</a>
+            <a href="#">EN</a>
+          </div>
+        </div>
+
+        <button type="button" class="hm-close-btn" id="closeHarvardMenuBtn" aria-label="Menüyü Kapat">
+          <span>Kapat</span>
+          <span class="hm-close-circle"><i class="fa-solid fa-xmark"></i></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hm-body">
+      <div class="hm-primary-col" role="tablist" aria-label="Ana Menü Kategorileri">
+        <button type="button" class="hm-primary-item active" data-hm-target="academics">Akademik</button>
+        <button type="button" class="hm-primary-item" data-hm-target="research">Araştırma</button>
+        <button type="button" class="hm-primary-item" data-hm-target="campus">Kampüs</button>
+        <button type="button" class="hm-primary-item" data-hm-target="about">Kurumsal</button>
+        <button type="button" class="hm-primary-item" data-hm-target="visit">İletişim</button>
+      </div>
+
+      <div class="hm-secondary-col">
+        <div class="hm-subpanel active" data-hm-panel="academics">
+          <div class="hm-subpanel-eyebrow">12 Fakülte • Uluslararası Akreditasyon</div>
+          <h3 class="hm-subpanel-title">Akademik Mükemmeliyet</h3>
+          <p class="hm-subpanel-desc">MÜDEK, TEPDAD ve MİAK akreditasyonlu lisans ve lisansüstü programlarımızla geleceğin bilim insanlarını ve mühendislerini yetiştiriyoruz.</p>
+          <div class="hm-sublinks-grid">
+            <a href="course.html?filter=engineering" class="hm-sublink"><span>Mühendislik Fakültesi</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="course.html?filter=medicine" class="hm-sublink"><span>Tıp Fakültesi & Farabi</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="course.html?filter=marine" class="hm-sublink"><span>Sürmene Deniz Bilimleri</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="course.html?filter=architecture" class="hm-sublink"><span>Mimarlık Fakültesi</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="course.html?filter=science" class="hm-sublink"><span>Fen & Yazılım Geliştirme</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="course.html" class="hm-sublink"><span>Tüm Fakülte ve Bölümler</span> <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="hm-subpanel" data-hm-panel="research">
+          <div class="hm-subpanel-eyebrow">YÖK Araştırma Üniversitesi</div>
+          <h3 class="hm-subpanel-title">Bilim, Ar-Ge ve İnovasyon</h3>
+          <p class="hm-subpanel-desc">Derin deniz araştırmalarından otonom ulaşım teknolojilerine kadar Türkiye'nin öncü Ar-Ge ekosistemini keşfedin.</p>
+          <div class="hm-sublinks-grid">
+            <a href="index.html#manifesto" class="hm-sublink"><span>Araştırma Vizyonumuz</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="about.html#campus-facilities" class="hm-sublink"><span>Trabzon Teknokent & TTO</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="blog.html" class="hm-sublink"><span>TEKNOFEST Şampiyonlukları</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="blog.html" class="hm-sublink"><span>Bilimsel Haber ve Yayınlar</span> <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="hm-subpanel" data-hm-panel="campus">
+          <div class="hm-subpanel-eyebrow">Trabzon • Kanuni Kampüsü</div>
+          <h3 class="hm-subpanel-title">Yaşayan Yeşil ve Mavi Kampüs</h3>
+          <p class="hm-subpanel-desc">Karadeniz kıyısında 7/24 yaşayan kütüphanesi, kültür merkezleri ve olimpik tesisleriyle benzersiz bir üniversite deneyimi.</p>
+          <div class="hm-sublinks-grid">
+            <a href="about.html#campus-facilities" class="hm-sublink"><span>Faik Ahmet Barutçu Kütüphanesi</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="about.html#campus-facilities" class="hm-sublink"><span>Kültür, Sanat & Kongre Merkezleri</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="about.html#campus-facilities" class="hm-sublink"><span>Olimpik Spor Kompleksi</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="https://www.ktu.edu.tr/tr/harita" target="_blank" class="hm-sublink"><span>360° Sanal Kampüs Turu</span> <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+
+        <div class="hm-subpanel" data-hm-panel="about">
+          <div class="hm-subpanel-eyebrow">Kuruluş 1955</div>
+          <h3 class="hm-subpanel-title">Köklü Miras ve Yönetim</h3>
+          <p class="hm-subpanel-desc">İstanbul ve Ankara dışında kurulan Türkiye'nin ilk teknik üniversitesinin 1955'ten bugüne uzanan yolculuğu.</p>
+          <div class="hm-sublinks-grid">
+            <a href="about.html" class="hm-sublink"><span>KTÜ Tarihçesi (1955–2026)</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="about.html#rector-message" class="hm-sublink"><span>Rektörün Mesajı</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="about.html#mission-vision" class="hm-sublink"><span>Misyon, Vizyon & Değerler</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="index.html#statsSection" class="hm-sublink"><span>Rakamlarla KTÜ</span> <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="hm-subpanel" data-hm-panel="visit">
+          <div class="hm-subpanel-eyebrow">Bize Ulaşın</div>
+          <h3 class="hm-subpanel-title">Ziyaret, İletişim ve Rehber</h3>
+          <p class="hm-subpanel-desc">Uluslararası havalimanına 2 km mesafedeki Kanuni Kampüsü ulaşım bilgileri, dahili rehber ve iletişim formu.</p>
+          <div class="hm-sublinks-grid">
+            <a href="contact.html" class="hm-sublink"><span>İletişim Formu & Bize Yazın</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="contact.html" class="hm-sublink"><span>Kampüs Harita ve Ulaşım</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="contact.html" class="hm-sublink"><span>Dahili Santral Rehberi</span> <i class="fa-solid fa-arrow-right"></i></a>
+            <a href="blog.html" class="hm-sublink"><span>Etkinlik Takvimi & Duyurular</span> <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hm-bottom-bar">
+      <div class="hm-bottom-inner">
+        <span class="hm-quick-label">Hızlı Erişim <i class="fa-solid fa-chevron-right"></i></span>
+        <div class="hm-quick-links">
+          <a href="index.html">Anasayfa</a>
+          <a href="#">BYBS (Öğrenci)</a>
+          <a href="#">AVESİS</a>
+          <a href="about.html#campus-facilities">Merkez Kütüphane</a>
+          <a href="contact.html">Farabi E-Randevu</a>
+          <a href="https://www.ktu.edu.tr/tr/harita" target="_blank">Sanal Tur</a>
+          <a href="tel:04623773000">+90 462 377 3000</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       3. Alt Sayfa Başlığı (Subpage Hero)
+       ======================================================================== -->
+  <section class="subpage-hero">
+    <div class="container">
+      <h1 class="subpage-title">Kurumsal & Tarihçe</h1>
+      <div class="breadcrumb">
+        <a href="index.html">Anasayfa</a>
+        <span class="breadcrumb-separator">/</span>
+        <span>Üniversitemiz ve 1955'ten Bugüne Yolculuğumuz</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. Misyon, Vizyon ve Değerler
+       ======================================================================== -->
+  <main class="page-content-section" id="mission-vision">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-subtitle">Stratejik Vizyon</span>
+        <h2 class="section-title">Bilimle Büyüyen, Geleceğe Yön Veren Üniversite</h2>
+        <p class="section-desc">69 yıllık köklü akademik kültürümüzle evrensel bilgi üretimi ve toplum odaklı yenilikçilik.</p>
+      </div>
+
+      <div class="mission-vision-grid">
+        <!-- Misyon -->
+        <div class="mv-card">
+          <div class="mv-icon"><i class="fa-solid fa-compass"></i></div>
+          <h3 class="mv-title">Misyonumuz</h3>
+          <p class="mv-text">
+            Bilim ve teknolojide evrensel düzeyde araştırma yapmak, uluslararası yetkinliğe sahip araştırmacı ve girişimci bireyler yetiştirmek; bölge ve ülke kalkınmasına katma değer sağlayacak yenilikçi çözümler üretmektir.
+          </p>
+        </div>
+
+        <!-- Vizyon -->
+        <div class="mv-card">
+          <div class="mv-icon"><i class="fa-solid fa-eye"></i></div>
+          <h3 class="mv-title">Vizyonumuz</h3>
+          <p class="mv-text">
+            Öncü araştırmaları, nitelikli eğitim programları ve sürdürülebilir yeşil kampüsü ile küresel ölçekte tanınan ve tercih edilen lider bir araştırma üniversitesi olmak.
+          </p>
+        </div>
+
+        <!-- Temel Değerler -->
+        <div class="mv-card">
+          <div class="mv-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+          <h3 class="mv-title">Temel Değerlerimiz</h3>
+          <p class="mv-text">
+            Akademik özgürlük, liyakat ve adalet, yenilikçilik ve girişimcilik, etik değerlere bağlılık, çevreye ve insana saygı ile Karadeniz'in üretken ve dinamik ruhu.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         5. Tarihçe Zaman Çizelgesi (Timeline)
+         ======================================================================== -->
+    <div class="container" style="margin-top: 4rem;">
+      <div class="section-header">
+        <span class="section-subtitle">Köklü Geçmiş</span>
+        <h2 class="section-title">KTÜ'nün Tarihsel Dönüm Noktaları</h2>
+        <p class="section-desc">Ankara ve İstanbul dışında kurulan Türkiye'nin ilk, toplamda ise 4. teknik üniversitesi.</p>
+      </div>
+
+      <div class="timeline-container">
+        <!-- 1955 -->
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <div class="timeline-year">1955</div>
+            <h3 class="timeline-title">Üniversitenin Kuruluş Kanunu</h3>
+            <p class="timeline-desc">
+              20 Mayıs 1955 tarihli ve 6594 sayılı kanunla Trabzon Milletvekili Mustafa Reşit Tarakçıoğlu ve 28 arkadaşının teklifiyle Karadeniz Teknik Üniversitesi kuruldu.
+            </p>
+          </div>
+        </div>
+
+        <!-- 1963 -->
+        <div class="timeline-item right">
+          <div class="timeline-content">
+            <div class="timeline-year">1963</div>
+            <h3 class="timeline-title">Kanuni Kampüsü ve İlk Öğrenciler</h3>
+            <p class="timeline-desc">
+              Cumhurbaşkanı Cemal Gürsel'in katılımıyla İnşaat-Mimarlık, Makine-Elektrik, Jeoloji ve Orman Fakülteleri ile bugünkü modern Kanuni Kampüsü'nde eğitim meşalesi yakıldı.
+            </p>
+          </div>
+        </div>
+
+        <!-- 1982 -->
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <div class="timeline-year">1982</div>
+            <h3 class="timeline-title">Bölgesel Büyüme & Tıp Fakültesi</h3>
+            <p class="timeline-desc">
+              Fatih Eğitim, Tıp Fakültesi ve Doğu Karadeniz'in en büyük sağlık üssü olan Farabi Hastanesi kurularak üniversite çok disiplinli bir metropol yapısına ulaştı.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2021 -->
+        <div class="timeline-item right">
+          <div class="timeline-content">
+            <div class="timeline-year">2021</div>
+            <h3 class="timeline-title">YÖK Araştırma Üniversitesi Beratı</h3>
+            <p class="timeline-desc">
+              Yükseköğretim Kurulu (YÖK) tarafından yürütülen "Araştırma Odaklı Misyon Farklılaşması Programı" kapsamında KTÜ, Türkiye'nin sayılı Araştırma Üniversiteleri arasına girdi.
+            </p>
+          </div>
+        </div>
+
+        <!-- 2026 -->
+        <div class="timeline-item left">
+          <div class="timeline-content">
+            <div class="timeline-year">2026</div>
+            <h3 class="timeline-title">Küresel Başarılar & TEKNOFEST</h3>
+            <p class="timeline-desc">
+              Maden Mühendisliği alanında dünyada 14. sıra, TEKNOFEST Hyperloop yarışmasında 3. kez üst üste Türkiye şampiyonluğu ve uluslararası patent tescilleri ile geleceğe yürüyor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         6. Kampüs Olanakları Vitrini
+         ======================================================================== -->
+    <div class="container" id="campus-facilities" style="margin-top: 5rem;">
+      <div class="section-header">
+        <span class="section-subtitle">Kampüs Yaşamı</span>
+        <h2 class="section-title">Kanuni Kampüsü Sosyal & Bilimsel İmkânları</h2>
+        <p class="section-desc">Eğitimin yanında kültür, sanat, spor ve sosyal hayatın buluşma noktası.</p>
+      </div>
+
+      <div class="news-grid">
+        <div class="news-card">
+          <div class="news-thumb">
+            <img src="images/kutuphane.jpg" alt="Faik Ahmet Barutçu Kütüphanesi">
+          </div>
+          <div class="news-body">
+            <h3 class="news-title">Faik Ahmet Barutçu Kütüphanesi</h3>
+            <p class="news-excerpt">
+              7/24 açık modern çalışma salonları, 1.5 milyon basılı ve dijital kaynak, sessiz bireysel kabinler ve zengin bilimsel veritabanı erişimi.
+            </p>
+          </div>
+        </div>
+
+        <div class="news-card">
+          <div class="news-thumb">
+            <img src="images/kampus.jpg" alt="Prof. Dr. Osman Turan Kongre Merkezi">
+          </div>
+          <div class="news-body">
+            <h3 class="news-title">Kültür ve Kongre Merkezleri</h3>
+            <p class="news-excerpt">
+              Prof. Dr. Osman Turan ve AKM salonlarında uluslararası sempozyumlar, tiyatrolar, konserler ve öğrenci kulübü etkinlikleri.
+            </p>
+          </div>
+        </div>
+
+        <div class="news-card">
+          <div class="news-thumb">
+            <img src="images/maden_muhendisligi.jpg" alt="Olimpik Tesisler ve Teknokent">
+          </div>
+          <div class="news-body">
+            <h3 class="news-title">Olimpik Spor Kompleksi & Teknokent</h3>
+            <p class="news-excerpt">
+              Yarı olimpik yüzme havuzu, kapalı spor salonları, tenis kortları ve girişimci gençlerin Ar-Ge projelerini hayata geçirdiği Trabzon Teknokent.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         7. Rektörün Mesajı
+         ======================================================================== -->
+    <div class="container" id="rector-message" style="margin-top: 5rem;">
+      <div class="rector-card">
+        <div class="rector-avatar-col">
+          <img src="images/logo.png" alt="Rektörlük Portresi" class="rector-avatar" style="background: #fff; padding: 10px;">
+          <h4 class="rector-name">Prof. Dr. Hamdullah ÇUVALCI</h4>
+          <span class="rector-title">Karadeniz Teknik Üniversitesi Rektörü</span>
+        </div>
+        <div class="rector-quote-col">
+          <i class="fa-solid fa-quote-left"></i>
+          <p class="rector-quote-text">
+            "Sevgili Gençler ve Değerli Araştırmacılar,<br><br>
+            Karadeniz Teknik Üniversitesi, kurulduğu günden bu yana yalnızca bir bilgi aktarım kurumu olmamış; bilimi, teknolojiyi ve kültürü harmanlayan bir yaşam biçimi sunmuştur. Ülkemizin kalkınma hedefleri doğrultusunda nitelikli insan kaynağı yetiştirmeye, milli teknoloji hamlesine katkı sağlamaya ve Karadeniz'in mavi ufuklarından tüm dünyaya bilim ihraç etmeye kararlılıkla devam ediyoruz. Kapılarımız, geleceği inşa etmek isteyen tüm vizyoner beyinlere sonuna kadar açıktır."
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       Yırtık Kâğıt Üst Kenarlı Kurumsal Footer
+       ======================================================================== -->
+  <footer class="paper-footer">
+    <div class="torn-paper-edge-top" aria-hidden="true"></div>
+
+    <div class="container footer-content-grid">
+      <!-- Sütun 1: KTÜ Kimliği -->
+      <div class="footer-identity-col">
+        <div class="footer-seal-row">
+          <img src="images/logo.png" alt="KTÜ Logosu" class="footer-seal-img">
+          <div>
+            <h4 class="footer-uni-title">KARADENİZ TEKNİK ÜNİVERSİTESİ</h4>
+            <span class="footer-est">KURULUŞ 1955 • TRABZON</span>
+          </div>
+        </div>
+        <p class="footer-desc">
+          Türkiye'nin ilk kurulan teknik üniversitelerinden biri olarak uluslararası düzeyde araştırmacı, etik ve
+          yenilikçi nesiller yetiştiriyoruz.
+        </p>
+        <div class="footer-social-row">
+          <a href="https://x.com/tcktu1955" target="_blank" class="jhu-social-icon" title="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="https://www.facebook.com/tcktu1955" target="_blank" class="jhu-social-icon" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/tcktu1955" target="_blank" class="jhu-social-icon" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://www.linkedin.com/school/ktu1955/" target="_blank" class="jhu-social-icon" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://www.youtube.com/tcktu1955" target="_blank" class="jhu-social-icon" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Sütun 2: İletişim & Lokasyon -->
+      <div class="footer-contact-col">
+        <h5 class="footer-section-title">İletişim & Konum</h5>
+        <div class="footer-info-lines">
+          <div class="info-line">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Kanuni Kampüsü, Üniversite Mah., 61080 Trabzon / TÜRKİYE</span>
+          </div>
+          <div class="info-line">
+            <i class="fa-solid fa-phone"></i>
+            <span>Santral: +90 462 377 3000</span>
+          </div>
+          <div class="info-line">
+            <i class="fa-solid fa-envelope"></i>
+            <span>iletisim@ktu.edu.tr</span>
+          </div>
+          <div class="info-line">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Kampüs Güvenlik: +90 462 377 2222</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sütun 3: Hızlı Bağlantılar -->
+      <div class="footer-nav-col">
+        <h5 class="footer-section-title">Hızlı Bağlantılar</h5>
+        <ul class="footer-links-list">
+          <li><a href="index.html">Anasayfa</a></li>
+          <li><a href="about.html">Üniversitemiz & Tarihçe</a></li>
+          <li><a href="course.html">Fakülte ve Bölümler</a></li>
+          <li><a href="blog.html">Haberler ve Duyurular</a></li>
+          <li><a href="contact.html">Kampüs Ulaşım & İletişim</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- En Alt Telif & Yasal Bar -->
+    <div class="container footer-legal-bar">
+      <div>© 2026 Karadeniz Teknik Üniversitesi. Tüm Hakları Saklıdır.</div>
+      <div class="footer-legal-links">
+        <a href="#">Gizlilik Politikası</a>
+        <a href="#">KVKK Bilgilendirme</a>
+        <a href="#">Erişilebilirlik</a>
+        <a href="#">Bilgi Edinme</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal -->
+
+  <div class="modal-backdrop" id="searchModal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title"><i class="fa-solid fa-magnifying-glass" style="color: var(--ktu-blue-accent);"></i> KTÜ Hızlı Arama</h3>
+        <button class="modal-close-btn" id="closeSearchModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="siteSearchInput" class="form-control" placeholder="Arama yapın...">
+        <div class="search-results-list" id="searchResults"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
